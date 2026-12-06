@@ -948,8 +948,8 @@ class Plotter ( LoggerBase ):
             if self.options["draw_reference"]:
                 if self.options["no_stacked"]==False:
                     nmcolor = "black"
-                    scale = 1. / 0.39894 * .75
-                    stdnmy = [ scipy.stats.norm.pdf(x)*refmx * scale for x in stdnmx ]
+                    total = sum ( float(np.sum(w)) for w in wlist )
+                    stdnmy = [ scipy.stats.norm.pdf(x) * total * step for x in stdnmx ]
                     plt.plot ( stdnmx, stdnmy, c=nmcolor, linestyle="dotted",
                                label="standard normal" )
                 else:
