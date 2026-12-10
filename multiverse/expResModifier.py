@@ -27,8 +27,7 @@ from smodels.base.model import Model
 from smodels.share.models.SMparticles import SMList
 from pshare.model_spec import BSMList
 from smodels.matching.theoryPrediction import theoryPredictionsFor
-from smodels.statistics.simplifiedLikelihoods import SLData, SLUpperLimitComputer, \
-         SLLikelihoodComputer
+from smodels.statistics.simplifiedLikelihoods import SLData, SLUpperLimitComputer
 from smodels.statistics.basicStats import observed, apriori, \
          aposteriori, NllEvalType
 from smodels.base.physicsUnits import fb, GeV, TeV
@@ -905,7 +904,7 @@ Just filter the database:
         srname = dataset.globalInfo.id + ":" + dataset.dataInfo.dataId
         m = SLData( orig+sigN, orig, err**2, nsignal = 1.,
                name = srname )
-        computer = SLUpperLimitComputer( SLLikelihoodComputer ( m ) )
+        computer = SLUpperLimitComputer( m )
         lumi = dataset.globalInfo.lumi# .asNumber(1./fb)
         maxSignalXsec = computer.getUpperLimitOnMu ( ) / lumi
         dataset.dataInfo.origUpperLimit = dataset.dataInfo.upperLimit
